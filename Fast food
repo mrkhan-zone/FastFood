@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Fast Food Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">FastEats</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Welcome to FastEats</h1>
+        <p>Delicious, fast, and fresh – every bite!</p>
+        <button onclick="alert('Order now!')">Order Online</button>
+    </section>
+
+    <section id="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-item">
+            <img src="burger.jpg" alt="Burger">
+            <h3>Classic Burger</h3>
+            <p>$8.99 – Juicy patty with fresh veggies.</p>
+        </div>
+        <!-- Add more items -->
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Founded in 2020, we're passionate about quick, quality meals.</p>
+    </section>
+
+    <footer id="contact">
+        <p>Contact: 123 Main St, City | (555) 123-4567 | Hours: 10AM-10PM</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+header { background: #ff4500; color: white; padding: 1rem; display: flex; justify-content: space-between; }
+nav ul { list-style: none; display: flex; }
+nav a { color: white; margin: 0 1rem; text-decoration: none; }
+.hero { background: url('hero-bg.jpg') center/cover; height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; }
+button { background: #ff4500; color: white; border: none; padding: 1rem; cursor: pointer; }
+.menu-item { display: inline-block; margin: 1rem; text-align: center; }
+footer { background: #333; color: white; text-align: center; padding: 1rem; }
+// Smooth scrolling for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
